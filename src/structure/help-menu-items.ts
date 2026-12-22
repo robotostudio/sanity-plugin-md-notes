@@ -1,10 +1,8 @@
-import {
-  getOrderingMenuItemsForSchemaType,
-  type MenuItem,
-  type MenuItemBuilder,
-  type StructureBuilder,
-  type StructureContext,
-  type StructureResolverContext,
+import type {
+  MenuItem,
+  MenuItemBuilder,
+  StructureBuilder,
+  StructureResolverContext,
 } from 'sanity/structure'
 
 import { openHelpDialog } from '../components/help-dialog-store'
@@ -50,13 +48,7 @@ export function helpMenuItems(
   options: HelpMenuItemsOptions,
 ): (MenuItem | MenuItemBuilder)[] {
   const { schemaType, context } = options
-  // `getOrderingMenuItemsForSchemaType` is typed as `StructureContext` upstream
-  // but only reads `context.schema` — and `StructureResolverContext` already
-  // provides that. The cast is safe and matches what every
-  // `(S, context) => ...` resolver passes through.
-  const orderings = context
-    ? getOrderingMenuItemsForSchemaType(context as unknown as StructureContext, schemaType)
-    : []
+  const orderings = context ? S.orderingMenuItemsForType(schemaType) : []
   if (!isHelpActive(schemaType)) return orderings
   const helpItem = S.menuItem()
     .title('Help')

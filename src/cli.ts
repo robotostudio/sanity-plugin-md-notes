@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /// <reference types="node" />
 /**
  * `sanity-plugin-md-notes` CLI.
