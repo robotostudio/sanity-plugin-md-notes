@@ -10,6 +10,10 @@
     "markdown",
     "inspector"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/robotostudio/sanity-plugin-md-notes.git"
+  },
   "license": "MIT",
   "author": "Sameerroboto <sameer@robotostudio.com>",
   "sideEffects": false,
@@ -17,42 +21,34 @@
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "default": "./dist/index.js"
     },
     "./vite": {
       "source": "./src/vite.ts",
-      "import": "./dist/vite.js",
-      "require": "./dist/vite.cjs"
+      "default": "./dist/vite.js"
     },
     "./git-repo": {
       "source": "./src/git-repo.ts",
-      "import": "./dist/git-repo.js",
-      "require": "./dist/git-repo.cjs"
+      "default": "./dist/git-repo.js"
     },
     "./codegen": {
       "source": "./src/codegen.ts",
-      "import": "./dist/codegen.js",
-      "require": "./dist/codegen.cjs"
+      "default": "./dist/codegen.js"
     },
     "./cli": {
       "source": "./src/cli.ts",
-      "import": "./dist/cli.js",
-      "require": "./dist/cli.cjs"
+      "default": "./dist/cli.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "sanity-plugin-md-notes": "./dist/cli.js"
+    "sanity-plugin-md-notes": "./bin/sanity-plugin-md-notes.js"
   },
   "files": [
+    "bin",
     "dist",
-    "sanity.json",
-    "src",
-    "v2-incompatible.js"
+    "src"
   ],
   "browserslist": "extends @sanity/browserslist-config",
   "scripts": {
@@ -67,15 +63,15 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@sanity/incompatible-plugin": "^1.0.5",
+    "@sanity/icons": "^3.8.0",
+    "@sanity/ui": "^3.5.5",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
-    "@sanity/icons": "^3.7.0",
-    "@sanity/pkg-utils": "^10.4.18",
-    "@sanity/plugin-kit": "^4.0.20",
-    "@sanity/ui": "^3.1.11",
+    "@sanity/browserslist-config": "^1.0.5",
+    "@sanity/pkg-utils": "^14.3.7",
+    "@sanity/plugin-kit": "^12.2.0",
     "@types/node": "^25.7.0",
     "@types/react": "^19.2.14",
     "@typescript-eslint/eslint-plugin": "^8.59.3",
@@ -89,51 +85,41 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "prettier": "^3.8.3",
     "prettier-plugin-packagejson": "^3.0.2",
-    "react": "^19.2.6",
-    "react-dom": "^19.2.6",
-    "sanity": "^5.24.0",
-    "styled-components": "^6.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0",
     "typescript": "^6.0.3",
     "vitest": "^4.1.6"
   },
   "peerDependencies": {
-    "@sanity/icons": "^2 || ^3",
-    "@sanity/ui": "^1 || ^2 || ^3",
     "chokidar": "^3 || ^4 || ^5",
-    "react": "^18 || ^19",
-    "sanity": "^3 || ^4 || ^5"
+    "react": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   },
   "publishConfig": {
     "exports": {
-      ".": {
-        "import": "./dist/index.js",
-        "require": "./dist/index.cjs"
-      },
-      "./vite": {
-        "import": "./dist/vite.js",
-        "require": "./dist/vite.cjs"
-      },
-      "./git-repo": {
-        "import": "./dist/git-repo.js",
-        "require": "./dist/git-repo.cjs"
-      },
-      "./codegen": {
-        "import": "./dist/codegen.js",
-        "require": "./dist/codegen.cjs"
-      },
-      "./cli": {
-        "import": "./dist/cli.js",
-        "require": "./dist/cli.cjs"
-      },
+      ".": "./dist/index.js",
+      "./vite": "./dist/vite.js",
+      "./git-repo": "./dist/git-repo.js",
+      "./codegen": "./dist/codegen.js",
+      "./cli": "./dist/cli.js",
       "./package.json": "./package.json"
     }
   },
   "peerDependenciesMeta": {
     "chokidar": {
       "optional": true
+    }
+  },
+  "sanityPlugin": {
+    "verifyPackage": {
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false
     }
   }
 }

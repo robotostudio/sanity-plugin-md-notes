@@ -745,6 +745,8 @@ export function MarkdownRenderer({ content }: { content: string }): React.ReactE
         .help-md p:last-child { margin-bottom: 0; }
         .help-md li > p { margin: 0 0 0.35rem; }
         .help-md li:last-child { margin-bottom: 0; }
+        /* Studio's global styles reset inputs (appearance: none), which hides task-list checkboxes */
+        .help-md input[type='checkbox'] { appearance: revert; margin: revert; }
 
         /* Leave breathing room when scrolled-to by an anchor click */
         .help-md h1, .help-md h2, .help-md h3,
